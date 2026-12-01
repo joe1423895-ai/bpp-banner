@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BPP Learning Media Banner</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+.banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1400 / 448;
+  background: #000;
+  overflow: hidden;
+}
+
+iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.play-button {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.12);
+  border: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.play-button.visible {
+  display: flex;
+}
+
+.play-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 27px;
+  padding-left: 4px;
+  transition: background 0.2s ease;
+}
+
+.play-button:hover .play-icon {
+  background: rgba(0,0,0,0.9);
+}
+
+@media (max-width: 600px) {
+  .play-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="banner">
+
+  <iframe
+    id="bpp-vimeo"
+    src="https://player.vimeo.com/video/1251834151?background=1&autopause=0&muted=1&loop=1"
+    allow="autoplay; fullscreen; picture-in-picture">
+  </iframe>
+
+  <button
+    id="play-button"
+    class="play-button"
+    aria-label="Play banner video">
+    <span class="play-icon">▶</span>
+  </button>
+
+</div>
+
+<script src="https://player.vimeo.com/api/player.js"></script>
+
+<script>
+const iframe = document.getElementById('bpp-vimeo');
+const playButton = document.getElementById('play-button');
+
+const player = new Vimeo.Player(iframe);
+
+player.ready().then(() => {
+
+  player.play().then(() => {
+    playButton.classList.remove('visible');
+
+  }).catch(() => {
+    playButton.classList.add('visible');
+  });
+
+});
+
+playButton.addEventListener('click', () => {
+
+  player.play().then(() => {
+    playButton.classList.remove('visible');
+  }).catch(() => {
+    playButton.classList.add('visible');
+  });
+
+});
+</script>
+
+</body>
+</html>
